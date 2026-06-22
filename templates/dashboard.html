@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📊 Панель управления</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Продуктов</h3>
+        <p class="stat-number">{{ total_products }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Блюд</h3>
+        <p class="stat-number">{{ total_dishes }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Меню сегодня</h3>
+        <p class="stat-number">{{ total_menus_today }}</p>
+    </div>
+</div>
+
+{% if low_stock %}
+<div class="alert alert-warning">
+    <h3>⚠️ Продукты с низким остатком:</h3>
+    <ul>
+    {% for item in low_stock %}
+        <li>{{ item.product.name }}: {{ item.quantity }} {{ item.product.unit }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<h3>📋 Меню на сегодня</h3>
+{% if todays_menus %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Группа</th>
+                <th>Завтрак</th>
+                <th>Обед</th>
+                <th>Полдник</th>
+                <th>Детей</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for menu in todays_menus %}
+            <tr>
+                <td>{{ menu.group_name }}</td>
+                <td>{{ menu.breakfast_dish.name if menu.breakfast_dish else '-' }}</td>
+                <td>{{ menu.lunch_dish.name if menu.lunch_dish else '-' }}</td>
+                <td>{{ menu.dinner_dish.name if menu.dinner_dish else '-' }}</td>
+                <td>{{ menu.children_count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>На сегодня меню не создано.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📥 Приход продуктов</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="product_id">Продукт:</label>
+        <select id="product_id" name="product_id" required>
+            <option value="">Выберите продукт</option>
+            {% for product in products %}
+                <option value="{{ product.id }}">{{ product.name }} ({{ product.unit }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="quantity">Количество:</label>
+        <input type="number" id="quantity" name="quantity" step="0.1" required>
+    </div>
+    <div class="form-group">
+        <label for="price">Цена (руб.):</label>
+        <input type="number" id="price" name="price" step="0.01" value="0">
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Зарегистрировать приход</button>
+        <a href="{{ url_for('stock.stock_list') }}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

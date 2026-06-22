@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🍽️ Меню на {{ today.strftime('%d.%m.%Y') }}</h2>
+
+{% if menus %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Группа</th>
+                <th>Завтрак</th>
+                <th>Обед</th>
+                <th>Полдник</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for menu in menus %}
+            <tr>
+                <td>{{ menu.group }}</td>
+                <td>{{ menu.breakfast }}</td>
+                <td>{{ menu.lunch }}</td>
+                <td>{{ menu.dinner }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>На сегодня меню не создано.</p>
+{% endif %}
+
+<p class="hint">💡 Информация об аллергиях и диагнозах детей скрыта в соответствии с 152-ФЗ.</p>
+{% endblock %}

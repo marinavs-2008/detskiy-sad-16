@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📝 Создание меню-требования</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="date">Дата:</label>
+        <input type="date" id="date" name="date" value="{{ today }}" required>
+    </div>
+    <div class="form-group">
+        <label for="group_name">Группа:</label>
+        <select id="group_name" name="group_name" required>
+            <option value="">Выберите группу</option>
+            {% for group in groups %}
+                <option value="{{ group }}">{{ group }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="children_count">Количество детей:</label>
+        <input type="number" id="children_count" name="children_count" min="1" required>
+    </div>
+
+    <h3>Завтрак</h3>
+    <div class="form-group">
+        <label for="breakfast_dish_id">Блюдо:</label>
+        <select id="breakfast_dish_id" name="breakfast_dish_id" required>
+            <option value="">Выберите блюдо</option>
+            {% for dish in breakfast_dishes %}
+                <option value="{{ dish.id }}">{{ dish.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h3>Обед</h3>
+    <div class="form-group">
+        <label for="lunch_dish_id">Блюдо:</label>
+        <select id="lunch_dish_id" name="lunch_dish_id" required>
+            <option value="">Выберите блюдо</option>
+            {% for dish in lunch_dishes %}
+                <option value="{{ dish.id }}">{{ dish.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h3>Полдник</h3>
+    <div class="form-group">
+        <label for="dinner_dish_id">Блюдо:</label>
+        <select id="dinner_dish_id" name="dinner_dish_id" required>
+            <option value="">Выберите блюдо</option>
+            {% for dish in dinner_dishes %}
+                <option value="{{ dish.id }}">{{ dish.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Создать меню</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

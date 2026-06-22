@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📋 Все меню-требования</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Группа</th>
+            <th>Детей</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for menu in menus %}
+        <tr>
+            <td>{{ menu.date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ menu.group_name }}</td>
+            <td>{{ menu.children_count }}</td>
+            <td>
+                <a href="{{ url_for('menu.view_menu', menu_id=menu.id) }}" class="btn btn-small btn-primary">Просмотр</a>
+                <a href="{{ url_for('reports.menu_pdf', menu_id=menu.id) }}" class="btn btn-small btn-success">PDF</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

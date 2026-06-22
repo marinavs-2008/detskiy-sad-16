@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🍳 Блюда</h2>
+    <a href="{{ url_for('dishes.add_dish') }}" class="btn btn-primary">+ Добавить блюдо</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Вес порции, г</th>
+            <th>Ингредиенты</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for dish in dishes %}
+        <tr>
+            <td>{{ dish.name }}</td>
+            <td>{{ {'breakfast': 'Завтрак', 'lunch': 'Обед', 'dinner': 'Полдник'}.get(dish.category, dish.category) }}</td>
+            <td>{{ dish.portion_weight }}</td>
+            <td>
+                {% for recipe in dish.recipes %}
+                    {{ recipe.product.name }} ({{ recipe.quantity }}г){% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ url_for('dishes.edit_dish', id=dish.id) }}" class="btn btn-small btn-primary">✏️</a>
+                <form method="POST" action="{{ url_for('dishes.delete_dish', id=dish.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Удалить блюдо?')">🗑️</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

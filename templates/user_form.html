@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ 'Редактировать' if user else 'Добавить' }} сотрудника</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="full_name">ФИО сотрудника:</label>
+        <input type="text" id="full_name" name="full_name" value="{{ user.full_name if user else '' }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="login">Логин:</label>
+        <input type="text" id="login" name="login" value="{{ user.login if user else '' }}" required>
+        <small class="help-text">Используется для входа в систему</small>
+    </div>
+    
+    <div class="form-group">
+        <label for="password">Пароль:</label>
+        <input type="text" id="password" name="password" {% if not user %}required{% endif %}>
+        {% if user %}
+            <small class="help-text">Оставьте пустым, чтобы не менять пароль</small>
+        {% else %}
+            <small class="help-text">Минимум 6 символов</small>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="role">Роль:</label>
+        <select id="role" name="role" required>
+            <option value="">Выберите роль</option>
+            <option value="director" {% if user and user.role == 'director' %}selected{% endif %}>Директор</option>
+            <option value="medic" {% if user and user.role == 'medic' %}selected{% endif %}>Медсестра</option>
+            <option value="teacher" {% if user and user.role == 'teacher' %}selected{% endif %}>Воспитатель</option>
+            <option value="storekeeper" {% if user and user.role == 'storekeeper' %}selected{% endif %}>Завхоз</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>
+            <input type="checkbox" id="is_active" name="is_active" {% if not user or user.is_active %}checked{% endif %}>
+            Активен (разрешен доступ)
+        </label>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{{ url_for('users.user_list') }}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+
+<style>
+.help-text {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+</style>
+{% endblock %}

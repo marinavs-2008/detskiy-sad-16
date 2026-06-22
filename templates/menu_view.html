@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📋 Меню-требование</h2>
+
+<p><strong>Дата:</strong> {{ menu.date.strftime('%d.%m.%Y') }}</p>
+<p><strong>Группа:</strong> {{ menu.group_name }}</p>
+<p><strong>Количество детей:</strong> {{ menu.children_count }}</p>
+
+<h3>Блюда</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Прием пищи</th>
+            <th>Блюдо</th>
+            <th>Вес порции, г</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Завтрак</td>
+            <td>{{ breakfast.name if breakfast else 'Не указано' }}</td>
+            <td>{{ breakfast.portion_weight if breakfast else '-' }}</td>
+        </tr>
+        <tr>
+            <td>Обед</td>
+            <td>{{ lunch.name if lunch else 'Не указано' }}</td>
+            <td>{{ lunch.portion_weight if lunch else '-' }}</td>
+        </tr>
+        <tr>
+            <td>Полдник</td>
+            <td>{{ dinner.name if dinner else 'Не указано' }}</td>
+            <td>{{ dinner.portion_weight if dinner else '-' }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Списание продуктов</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Продукт</th>
+            <th>Количество, г</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for wo in write_offs %}
+        <tr>
+            <td>{{ wo.product.name }}</td>
+            <td>{{ wo.quantity }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h3>Калорийность</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Прием пищи</th>
+            <th>Калорийность</th>
+            <th>Белки</th>
+            <th>Жиры</th>
+            <th>Углеводы</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if calories.breakfast %}
+        <tr>
+            <td>Завтрак</td>
+            <td>{{ calories.breakfast.calories|round(1) }}</td>
+            <td>{{ calories.breakfast.proteins|round(1) }}</td>
+            <td>{{ calories.breakfast.fats|round(1) }}</td>
+            <td>{{ calories.breakfast.carbs|round(1) }}</td>
+        </tr>
+        {% endif %}
+        {% if calories.lunch %}
+        <tr>
+            <td>Обед</td>
+            <td>{{ calories.lunch.calories|round(1) }}</td>
+            <td>{{ calories.lunch.proteins|round(1) }}</td>
+            <td>{{ calories.lunch.fats|round(1) }}</td>
+            <td>{{ calories.lunch.carbs|round(1) }}</td>
+        </tr>
+        {% endif %}
+        {% if calories.dinner %}
+        <tr>
+            <td>Полдник</td>
+            <td>{{ calories.dinner.calories|round(1) }}</td>
+            <td>{{ calories.dinner.proteins|round(1) }}</td>
+            <td>{{ calories.dinner.fats|round(1) }}</td>
+            <td>{{ calories.dinner.carbs|round(1) }}</td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<div class="form-actions">
+    <a href="{{ url_for('reports.menu_pdf', menu_id=menu.id) }}" class="btn btn-primary">📄 Скачать PDF</a>
+    <a href="{{ url_for('menu.list_menus') }}" class="btn btn-secondary">К списку меню</a>
+</div>
+{% endblock %}

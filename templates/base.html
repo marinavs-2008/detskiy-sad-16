@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детский сад №16 - Учёт питания</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="header-content">
+                <h1>🏫 Детский сад №16 - Учёт питания</h1>
+                <div class="user-info">
+                    {% if session.user_id %}
+                        <span>{{ session.full_name }} ({{ session.role }})</span>
+                        <a href="{{ url_for('logout') }}" class="btn btn-small btn-danger">Выйти</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        {% if session.user_id %}
+        <nav class="sidebar">
+            <ul>
+                <li><a href="{{ url_for('dashboard') }}">📊 Панель управления</a></li>
+                
+                {% if session.role == 'medic' or session.role == 'director' %}
+                    <li class="nav-section">Справочники</li>
+                    <li><a href="{{ url_for('products.product_list') }}">📦 Продукты</a></li>
+                    <li><a href="{{ url_for('dishes.dish_list') }}">🍳 Блюда</a></li>
+                    
+                    <li class="nav-section">Учёт</li>
+                    <li><a href="{{ url_for('stock.stock_list') }}">📊 Склад</a></li>
+                    <li><a href="{{ url_for('menu.create_menu') }}">📝 Создать меню</a></li>
+                    <li><a href="{{ url_for('menu.list_menus') }}">📋 Все меню</a></li>
+                    
+                    <li class="nav-section">Отчёты</li>
+                    <li><a href="{{ url_for('reports.reports_page') }}">📄 Отчёты</a></li>
+                {% endif %}
+                
+                {% if session.role == 'director' %}
+                  <li class="nav-section">Администрирование</li>
+                  <li><a href="{{ url_for('users.user_list') }}">👥 Сотрудники</a></li>
+                  <li><a href="{{ url_for('audit.audit_log') }}">🔒 Журнал аудита</a></li>
+                {% endif %}
+                
+                {% if session.role == 'teacher' %}
+                    <li class="nav-section">Просмотр</li>
+                    <li><a href="{{ url_for('menu.teacher_menu') }}">🍽️ Меню на сегодня</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        <!-- Основной контент -->
+        <main class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Подвал -->
+        <footer>
+            <p>© 2026 МБДОУ «Детский сад № 16» — Система учёта питания</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

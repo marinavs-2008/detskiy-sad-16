@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📊 Склад</h2>
+    <a href="{{ url_for('stock.add_stock') }}" class="btn btn-primary">+ Приход продуктов</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Продукт</th>
+            <th>Количество</th>
+            <th>Ед. изм.</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in stock_data %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.product.unit }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('stock.write_off_product') }}" style="display:inline;">
+                    <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                    <input type="number" name="quantity" step="0.1" placeholder="Списать" style="width:80px;">
+                    <input type="text" name="reason" placeholder="Причина" style="width:100px;">
+                    <button type="submit" class="btn btn-small btn-danger">Списать</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
